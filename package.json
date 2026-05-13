@@ -1,0 +1,106 @@
+{
+  "name": "mechanical-design-ai-spec-vscode",
+  "displayName": "Mechanical Design AI Spec",
+  "description": "Generate AI prompts, validate structured mechanical design specs, and preview YAML for mechanical-design-ai-spec.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:mechanicalDesignAiSpec.generatePromptFromNotes",
+    "onCommand:mechanicalDesignAiSpec.generateReviewPrompt",
+    "onCommand:mechanicalDesignAiSpec.generateTestPlanPrompt",
+    "onCommand:mechanicalDesignAiSpec.runValidate",
+    "onCommand:mechanicalDesignAiSpec.previewYaml",
+    "onCommand:mechanicalDesignAiSpec.openDesignNotesTemplate",
+    "onCommand:mechanicalDesignAiSpec.createSpecFromType",
+    "onView:mechanicalDesignAiSpec.panel"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "mechanicalDesignAiSpec",
+          "title": "Mechanical Design AI Spec",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "mechanicalDesignAiSpec": [
+        {
+          "id": "mechanicalDesignAiSpec.panel",
+          "name": "Mechanical Design AI Spec",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "mechanicalDesignAiSpec.openDesignNotesTemplate",
+        "title": "Mechanical Design AI Spec: 設計メモテンプレートを開く"
+      },
+      {
+        "command": "mechanicalDesignAiSpec.createSpecFromType",
+        "title": "Mechanical Design AI Spec: TypeからYAML設計書を作る"
+      },
+      {
+        "command": "mechanicalDesignAiSpec.generatePromptFromNotes",
+        "title": "Mechanical Design AI Spec: MarkdownメモからYAML化プロンプトを作る"
+      },
+      {
+        "command": "mechanicalDesignAiSpec.generateReviewPrompt",
+        "title": "Mechanical Design AI Spec: YAMLからレビュー用プロンプトを作る"
+      },
+      {
+        "command": "mechanicalDesignAiSpec.generateTestPlanPrompt",
+        "title": "Mechanical Design AI Spec: YAMLから試験計画プロンプトを作る"
+      },
+      {
+        "command": "mechanicalDesignAiSpec.runValidate",
+        "title": "Mechanical Design AI Spec: schema検証を実行する"
+      },
+      {
+        "command": "mechanicalDesignAiSpec.previewYaml",
+        "title": "Mechanical Design AI Spec: 現在のYAMLをプレビューする"
+      }
+    ],
+    "configuration": {
+      "title": "Mechanical Design AI Spec",
+      "properties": {
+        "mechanicalDesignAiSpec.repoPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to the mechanical-design-ai-spec repository. Leave empty to auto-detect from the current workspace or sibling directories."
+        },
+        "mechanicalDesignAiSpec.outputRootPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to the project folder where generated YAML specs are written. Leave empty to use the active workspace folder or choose a folder."
+        },
+        "mechanicalDesignAiSpec.copyGeneratedPromptToClipboard": {
+          "type": "boolean",
+          "default": true,
+          "description": "Copy generated AI prompts to the clipboard after opening them in a new editor."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "yaml": "^2.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.4"
+  }
+}
